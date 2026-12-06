@@ -1,0 +1,3 @@
+Map data: countries.geo.json derives from Natural Earth (public domain,
+https://www.naturalearthdata.com). Coastline outlines are rasterised into
+a dot grid by build-map.mjs; no map tiles or external assets are used.

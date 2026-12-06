@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sunday, 6 December 2026 — The World in One Page</title>
+<style>
+  :root {
+    --paper: #f6f1e7;
+    --ink: #161a22;
+    --red: #b3231b;
+    --navy: #14264a;
+    --teal: #0d6e6e;
+    --amber: #a86e0a;
+    --muted: #5a5348;
+    --gold: #ffd98a;
+    --plate: #101f3c;
+    --serif: "Noto Serif", "DejaVu Serif", Georgia, serif;
+    --sans: "Noto Sans", "DejaVu Sans", sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1024px; height: 1024px; overflow: hidden; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    padding: 12px 24px 10px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Masthead */
+  .masthead {
+    font-family: var(--serif);
+    font-size: 42px; font-weight: 900; text-align: center;
+    letter-spacing: 0.5px; line-height: 1.02;
+  }
+  .dateline {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink);
+    padding: 4px 0 5px; margin-top: 5px;
+  }
+  .dateline .when { font-size: 29px; font-weight: 800; letter-spacing: 0.5px; }
+  .dateline .when .dow { color: var(--red); }
+  .dateline .issue { font-size: 21px; font-weight: 700; color: var(--muted); text-align: right; }
+
+  /* Kickers and story numbers */
+  .kicker {
+    font-size: 18.5px; font-weight: 800; letter-spacing: 1px;
+    text-transform: uppercase; display: flex; align-items: center; gap: 8px;
+  }
+  .badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 27px; height: 27px; border-radius: 50%;
+    background: var(--red); color: #fff; font-size: 17px; font-weight: 800;
+    letter-spacing: 0; flex: none;
+  }
+  .k-red { color: var(--red); }
+  .k-navy { color: var(--navy); }
+  .k-teal { color: var(--teal); }
+  .k-amber { color: var(--amber); }
+
+  /* Lead story */
+  .lead { margin-top: 7px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+  .lead-row { display: flex; gap: 22px; margin-top: 6px; }
+  .lead-text { flex: 1; }
+  .lead-title {
+    font-family: var(--serif);
+    font-size: 44px; font-weight: 900; line-height: 1.05;
+  }
+  .lead-deck { font-size: 22.5px; line-height: 1.3; margin-top: 5px; }
+  .lead-deck b { color: var(--red); }
+  .hero {
+    flex: none; width: 248px; background: var(--navy); color: #fff;
+    border-radius: 10px; padding: 12px 16px; text-align: center;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .hero .num-big { font-size: 56px; font-weight: 900; line-height: 0.95; color: var(--gold); }
+  .hero .num-unit { font-size: 21px; font-weight: 800; letter-spacing: 3px; }
+  .hero .num-note { font-size: 18.5px; font-weight: 700; line-height: 1.3; margin-top: 4px; color: #eef3fd; }
+  .chip-row { display: flex; gap: 10px; margin-top: 7px; }
+  .chip {
+    flex: 1; border: 2px solid var(--ink); border-radius: 8px;
+    font-size: 19.5px; font-weight: 800; text-align: center; padding: 5px 4px;
+    background: #fffdf7; white-space: nowrap;
+  }
+  .chip-wide { flex: 1.3; }
+  .chip-hot { background: #9b1c1c; border-color: #9b1c1c; color: #fff; }
+
+  /* Map column and side briefs */
+  .middle { display: flex; gap: 20px; margin-top: 8px; }
+  .map-col { flex: none; width: 536px; }
+  .map-plate { background: var(--plate); border-radius: 10px; padding: 8px; }
+  .map-cap { font-size: 19.5px; font-weight: 700; color: var(--navy); margin-top: 5px; line-height: 1.3; }
+  .side-col { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+
+  /* Briefs */
+  .brief { border-top: 2px solid var(--ink); padding-top: 5px; }
+  .brief h3 {
+    font-family: var(--serif);
+    font-size: 23px; font-weight: 900; line-height: 1.1; margin-top: 2px;
+  }
+  .brief p { font-size: 18.5px; line-height: 1.25; margin-top: 3px; }
+  .brief .stat { font-size: 18.5px; font-weight: 800; color: var(--red); margin-top: 3px; }
+  .brief .stat-navy { color: var(--navy); }
+  .brief .stat-teal { color: var(--teal); }
+  .brief .stat-amber { color: var(--amber); }
+
+  /* Bottom briefs */
+  .bottom-row { display: flex; gap: 20px; margin-top: 8px; }
+  .bottom-row .brief { flex: 1; }
+
+  /* Markets footer */
+  .footer { margin-top: auto; }
+  .markets { background: var(--ink); color: #fff; border-radius: 10px; padding: 8px 16px 7px; }
+  .markets-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 20px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase;
+  }
+  .markets-head .asof { color: var(--gold); letter-spacing: 0.5px; }
+  .cells { display: flex; gap: 12px; margin-top: 6px; }
+  .cell { flex: 1; text-align: center; border-left: 1px solid #3a4152; padding-left: 10px; }
+  .cell:first-child { border-left: none; padding-left: 0; }
+  .cell .value { font-size: 30px; font-weight: 900; line-height: 1.1; }
+  .cell .label { font-size: 19px; font-weight: 700; letter-spacing: 1px; color: #aeb9cc; }
+  .chg-down { color: #ff7a6e; }
+  .chg-up { color: #6fe3a5; }
+  .markets-note { font-size: 19.5px; line-height: 1.3; color: #dbe6f7; margin-top: 5px; }
+  .today-note { color: var(--gold); }
+  .today-note b { letter-spacing: 1px; }
+  .sources { font-size: 19px; color: var(--muted); margin-top: 5px; line-height: 1.3; }
+</style>
+</head>
+<body>
+
+  <h1 class="masthead">The World in One Page</h1>
+  <div class="dateline">
+    <div class="when"><span class="dow">Sunday</span> · 6 December 2026</div>
+    <div class="issue">Morning edition · 00:30 GMT · Vol. 1 — No. 6</div>
+  </div>
+
+  <!-- Lead story -->
+  <section class="lead">
+    <div class="kicker k-red"><span class="badge">1</span> Lead story — Fort Hood fallout · Texas, USA</div>
+    <div class="lead-row">
+      <div class="lead-text">
+        <div class="lead-title">‘Justice Finally<br>Came’</div>
+        <p class="lead-deck">Trump hailed Saturday's firing-squad execution as <b>“an Act of Justice”</b>;
+          families say justice finally came. Hasan's lawyers say he was denied due process.</p>
+      </div>
+      <div class="hero">
+        <div class="num-big">17</div>
+        <div class="num-unit">YEARS</div>
+        <div class="num-note">families waited since the 2009 massacre · 55 witnessed</div>
+      </div>
+    </div>
+    <div class="chip-row">
+      <div class="chip">13 killed in 2009</div>
+      <div class="chip chip-wide">Trump: “an Act of Justice”</div>
+      <div class="chip chip-hot">Sat 1:17 PM CT · 19:17 GMT</div>
+    </div>
+  </section>
+
+  <!-- Map + briefs 2-3 -->
+  <section class="middle">
+    <div class="map-col">
+      <div class="map-plate">
+        <svg id="map" viewBox="0 0 520 196" width="520" height="196" role="img" aria-label="World map with numbered story pins"></svg>
+      </div>
+      <div class="map-cap">WHERE IT HAPPENED — numbers match the stories</div>
+    </div>
+    <div class="side-col">
+      <article class="brief">
+        <div class="kicker k-navy"><span class="badge">2</span> Middle East · Hormuz · Fri</div>
+        <h3>US Jet Down Near Oman</h3>
+        <p>Pilot rescued by a drone boat — its second save; cause probed.</p>
+        <div class="stat stat-navy">US probes friendly fire; Iran claims kill</div>
+      </article>
+      <article class="brief">
+        <div class="kicker k-red"><span class="badge">3</span> Asia · Pakistan · Sat</div>
+        <h3>8 Hostages Killed at Mine Camp</h3>
+        <p>BLF stormed Reko Diq; all 7 attackers dead.</p>
+        <div class="stat">1 Australian · 2 S. Africans · 5 Pakistanis</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Briefs 4-6 -->
+  <section class="bottom-row">
+    <article class="brief">
+      <div class="kicker k-red"><span class="badge">4</span> Asia · Fujian, China · Fri</div>
+      <h3>26 Dead in Tunnel Fire</h3>
+      <p>A truck blaze trapped a bus in the Jikeng tunnel on Friday night.</p>
+      <div class="stat">Deadliest tunnel fire in years</div>
+    </article>
+    <article class="brief">
+      <div class="kicker k-teal"><span class="badge">5</span> Middle East · Gaza · Sat</div>
+      <h3>Floods and Meningitis in Gaza</h3>
+      <p>Twelve camps flooded Saturday; 1.4M people live in tents.</p>
+      <div class="stat stat-teal">WHO: 570 cases · 4× last year</div>
+    </article>
+    <article class="brief">
+      <div class="kicker k-navy"><span class="badge">6</span> Europe · Ukraine · Fri</div>
+      <h3>US Sidelined at Peace Talks</h3>
+      <p>Allies urge Russia to name a date; US dropped as signatory.</p>
+      <div class="stat stat-navy">Russian strikes killed 4+</div>
+    </article>
+  </section>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="markets">
+      <div class="markets-head"><span>Markets</span><span class="asof">Friday close · Bitcoin Sun 00:04 GMT</span></div>
+      <div class="cells">
+        <div class="cell"><div class="value">7,297</div><div class="label">S&amp;P 500 <span class="chg-down">-1.5%</span></div></div>
+        <div class="cell"><div class="value">$3,785</div><div class="label">GOLD <span class="chg-up">+1.0%</span></div></div>
+        <div class="cell"><div class="value">$91.6</div><div class="label">BRENT <span class="chg-down">-1.4%</span></div></div>
+        <div class="cell"><div class="value">$43,317</div><div class="label">BITCOIN <span class="chg-down">-4.2%</span></div></div>
+      </div>
+      <div class="markets-note">Payrolls -6,000 (expected +90,000); jobless 4.0% · Bitcoin slid to $43,317 after a $40,833 low</div>
+      <div class="markets-note today-note"><b>TODAY</b> — Chess Game 10, 15:00 CET: Sindarov 5½–3½ · Wed: Fed decision</div>
+    </div>
+    <div class="sources">Sources: AP · Reuters · WSJ · CNN · Al Jazeera · WHO · AFP/Xinhua · Finnhub · 5–6 Dec 2026</div>
+  </div>
+
+<script src="mapdata.js"></script>
+<script>
+  // Paint the dotted landmass, then drop the numbered story pins.
+  const svg = document.getElementById('map');
+  const NS = 'http://www.w3.org/2000/svg';
+  const cellW = GRID.w / GRID.cols;
+  const cellH = GRID.h / GRID.rows;
+
+  function el(tag, attrs) {
+    const node = document.createElementNS(NS, tag);
+    for (const key of Object.keys(attrs)) node.setAttribute(key, attrs[key]);
+    return node;
+  }
+
+  const landLayer = el('g', { fill: '#a8c0e8' });
+  const rows = DOTS.split(';');
+  for (let r = 0; r < rows.length; r++) {
+    if (!rows[r]) continue;
+    for (const c of rows[r].split(',')) {
+      landLayer.appendChild(el('circle', {
+        cx: ((+c + 0.5) * cellW).toFixed(1),
+        cy: ((r + 0.5) * cellH).toFixed(1),
+        r: '1.7',
+      }));
+    }
+  }
+  svg.appendChild(landLayer);
+
+  for (const pin of PINS) {
+    svg.appendChild(el('circle', {
+      cx: pin.x, cy: pin.y, r: '11.5',
+      fill: '#d43a2e', stroke: '#ffffff', 'stroke-width': '2.5',
+    }));
+    const numeral = el('text', {
+      x: pin.x, y: pin.y + 5, 'text-anchor': 'middle',
+      fill: '#ffffff', 'font-size': '15', 'font-weight': '900',
+    });
+    numeral.textContent = pin.n;
+    svg.appendChild(numeral);
+    const place = el('text', {
+      x: pin.x + pin.dx, y: pin.y + pin.dy, 'text-anchor': pin.anchor,
+      fill: '#ffffff', 'font-size': '15', 'font-weight': '800',
+      stroke: '#101f3c', 'stroke-width': '4', 'paint-order': 'stroke',
+    });
+    place.textContent = pin.name;
+    svg.appendChild(place);
+  }
+</script>
+</body>
+</html>
