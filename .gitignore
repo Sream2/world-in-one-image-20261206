@@ -1,0 +1,6 @@
+node_modules/
+out/
+thumb*.png
+bottom.png
+mapzoom.png
+node_modules
